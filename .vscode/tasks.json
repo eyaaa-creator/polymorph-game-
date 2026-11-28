@@ -1,0 +1,28 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "shell",
+            "label": "Build Polymorph",
+            "command": "gcc",
+            "args": [
+                "src/main.c",
+                "src/ai.c",
+                "src/entities.c",
+                "src/simulation.c",
+                "-o",
+                "polymorph.exe",
+                "-I\"C:\\raylib-6.2_win64_mingw-w64\\include\"",
+                "-L\"C:\\raylib-6.2_win64_mingw-w64\\lib\"",
+                "-lraylibdll",
+                "-lopengl32",
+                "-lgdi32",
+                "-lwinmm"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}
