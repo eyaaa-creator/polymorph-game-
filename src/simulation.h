@@ -18,9 +18,15 @@
 #define CELL_WALL  1
 #define CELL_EXIT  2
 
+// Intervalle de déplacement de la sortie (en secondes)
+#define EXIT_MOVE_INTERVAL 20.0f
+
 typedef struct {
     int cells[GRID_ROWS][GRID_COLS];
     float heat[GRID_ROWS][GRID_COLS]; // Valeur entre 0.0 (calme) et 1.0 (alerte max)
+    int exit_row;                     // Ligne actuelle de la case sortie
+    int exit_col;                     // Colonne actuelle de la case sortie
+    float exit_timer;                 // Compte à rebours avant le prochain déplacement
 } SimulationGrid;
 
 void InitSimulation(SimulationGrid *grid);

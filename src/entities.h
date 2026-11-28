@@ -5,7 +5,21 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-#define MAX_ITEMS 5
+#define MAX_ITEMS 8
+
+// Formes géométriques de déguisement du joueur
+typedef enum {
+    SHAPE_CIRCLE = 0,   // Noyau (départ)
+    SHAPE_TRIANGLE,     // Prisme (3 côtés)
+    SHAPE_DIAMOND,      // Cristal (4 côtés)
+    SHAPE_HEXAGON       // Monolithe (6 côtés)
+} PlayerShape;
+
+// Deux catégories d'objets sur la carte
+typedef enum {
+    ITEM_SIGNATURE,     // Change uniquement la signature binaire (XOR)
+    ITEM_DISGUISE       // Change uniquement la forme géométrique (déguisement)
+} ItemType;
 
 typedef struct {
     Vector2 pos;
@@ -13,17 +27,21 @@ typedef struct {
     float speed;
     float energy;
     float max_energy;
-    uint8_t signature;      // Signature binaire actuelle (ex: 0x01, 0x02, 0x04...)
-    bool is_mutating;       // Vrai pendant l'animation de mutation
+    uint8_t signature;      // Identité binaire (surveillée par la liste noire)
+    PlayerShape shape;      // Apparence géométrique actuelle
+    bool is_mutating;
     float mutation_timer;
 } Player;
 
 typedef struct {
     Vector2 pos;
     float radius;
-    uint8_t mask;           // Masque XOR appliqué lors du ramassage
-    float energy_bonus;     // Énergie restaurée
+    ItemType type;          // ITEM_SIGNATURE ou ITEM_DISGUISE
+    uint8_t mask;           // Utilisé si type == ITEM_SIGNATURE
+    PlayerShape target_shape; // Utilisé si type == ITEM_DISGUISE
+    float energy_bonus;
     bool active;
+    float respawn_timer;    // Permet aux artefacts de réapparaître après quelques secondes
 } NeutralItem;
 
 typedef struct {
@@ -35,9 +53,8 @@ void init_player(Player *player);
 void update_player(Player *player, float dt);
 void draw_player(const Player *player);
 
-// Gestion des objets neutres (capsules d'énergie / masques de mutation)
 void init_items(EntityManager *em);
-void update_items(EntityManager *em, Player *player);
+void update_items(EntityManager *em, Player *player, float dt);
 void draw_items(const EntityManager *em);
 
 #endif

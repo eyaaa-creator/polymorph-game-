@@ -2,8 +2,12 @@
 #include "simulation.h"
 #include "entities.h"
 #include "ai.h"
+#include <stdlib.h>
+#include <time.h>
 
 int main(void) {
+    srand((unsigned int)time(NULL)); // Initialise l'aléatoire pour la sortie mobile
+
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Polymorph");
     SetTargetFPS(30); // Réduit la charge CPU/GPU pour éviter de faire chauffer le PC
 
@@ -44,8 +48,8 @@ int main(void) {
                 player.pos = old_pos;
             }
 
-            // Ramassage des objets neutres et émission de chaleur lors d'une mutation
-            update_items(&items, &player);
+            // Ramassage des artefacts (signature ou déguisement) et émission de chaleur
+            update_items(&items, &player, dt);
             if (player.is_mutating) {
                 AddHeat(&grid, player.pos.x, player.pos.y, 0.4f * dt);
             }
